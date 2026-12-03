@@ -1,0 +1,6 @@
+{
+  "name": "Loom Loop Cafe | لوم لوب كافيه",
+  "description": "قهوة مختصة تُنسج على مهل في الهفوف، الأحساء. استكشف القائمة، بطاقة الولاء، وأجواء المقهى.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

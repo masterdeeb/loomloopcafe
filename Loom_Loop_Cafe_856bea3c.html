@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوم لوب كافيه | Loom Loop Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --olive:#2b352b; --olive-2:#232c24; --olive-3:#384436;
+  --cream:#f1ebdc; --cream-2:#e4dcc7; --ink:#1f271f;
+  --sage:#9fb39a; --gold:#d8b06a;
+  --display:'Reem Kufi','Tahoma',sans-serif;
+  --body:'IBM Plex Sans Arabic','Tahoma',sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--olive);color:var(--cream);font-family:var(--body);line-height:1.8;font-size:17px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.25;margin:0}
+h2{font-size:clamp(30px,4.5vw,46px)}
+p{margin:0}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(43,53,43,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(241,235,220,.1)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:20px;letter-spacing:.02em}
+.brand svg{width:26px;height:34px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{opacity:.8;transition:opacity .2s}
+nav ul a:hover{opacity:1}
+.btn{display:inline-block;background:var(--cream);color:var(--ink);padding:11px 24px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:var(--body);transition:transform .2s,background .2s}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(241,235,220,.4)}
+.btn.ghost:hover{background:rgba(241,235,220,.1)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:96px 0 120px;min-height:78vh;display:flex;align-items:center}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,9vw,104px);max-width:11ch;letter-spacing:-.01em}
+.hero p.lead{margin-top:24px;max-width:46ch;font-size:19px;opacity:.82}
+.hero .cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.thread{position:absolute;inset:auto 0 8% 0;width:100%;height:70%;z-index:1;opacity:.9;pointer-events:none}
+.thread path{fill:none;stroke:var(--cream);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 5s cubic-bezier(.6,.1,.2,1) .3s forwards}
+.thread path.b{stroke:var(--gold);stroke-width:1.5;animation-delay:.9s;opacity:.8}
+@keyframes draw{to{stroke-dashoffset:0}}
+.badge{position:absolute;z-index:2;left:max(24px,6vw);bottom:48px;display:flex;gap:12px;align-items:center;font-size:14px;opacity:.75}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 5px rgba(159,179,154,.2)}
+
+/* menu */
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head p{max-width:40ch;opacity:.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{background:transparent;color:var(--cream);border:1.5px solid rgba(241,235,220,.25);padding:9px 22px;border-radius:999px;font:500 15px var(--body);cursor:pointer;transition:all .2s}
+.tab[aria-selected=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
+.item{display:flex;align-items:baseline;gap:14px;padding:20px 0;border-bottom:1px solid rgba(241,235,220,.14)}
+.item .t{flex:0 1 auto}
+.item h3{font-size:22px}
+.item small{display:block;opacity:.6;font-size:14px;line-height:1.6;margin-top:2px}
+.item .dots{flex:1;border-bottom:1.5px dotted rgba(241,235,220,.25);transform:translateY(-4px);min-width:20px}
+.item .p{font-family:var(--display);font-size:20px;color:var(--gold);white-space:nowrap}
+
+/* story */
+.story{background:var(--cream);color:var(--ink)}
+.story .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
+.story p{margin-top:20px;font-size:18px;max-width:46ch}
+.story .quote{font-family:var(--display);font-size:clamp(26px,3.6vw,38px);line-height:1.5;color:var(--olive)}
+.facts{display:grid;gap:0}
+.facts div{padding:22px 0;border-bottom:1px solid rgba(31,39,31,.18);display:flex;gap:18px;align-items:center}
+.facts svg{width:34px;height:34px;flex:none;stroke:var(--olive);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.facts b{font-family:var(--display);font-weight:600;font-size:20px;display:block}
+.facts span{opacity:.7;font-size:15px}
+
+/* loyalty */
+.loyal{background:var(--olive-2)}
+.loyal .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.loyal p.s{margin-top:16px;opacity:.75;max-width:42ch}
+.card{background:var(--olive-3);border-radius:28px;padding:32px;border:1px solid rgba(241,235,220,.12)}
+.card h3{font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.loops{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.loop{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(241,235,220,.35);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--cream);transition:all .25s}
+.loop svg{width:56%;opacity:0;transform:scale(.5);transition:all .3s}
+.loop.on{background:var(--cream);border:2px solid var(--cream);color:var(--ink)}
+.loop.on svg{opacity:1;transform:none}
+.loop.gift{border-color:var(--gold);color:var(--gold);font:600 15px var(--display)}
+.loop.gift.on{background:var(--gold);color:var(--ink)}
+.card .msg{font-size:15px;opacity:.8;min-height:28px}
+.reset{background:none;border:0;color:var(--sage);font:500 14px var(--body);cursor:pointer;padding:0}
+
+/* visit */
+.visit .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box{border:1px solid rgba(241,235,220,.16);border-radius:24px;padding:30px}
+.box h3{font-size:22px;margin-bottom:12px}
+.box p{opacity:.78;font-size:16px}
+.box .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:16px}
+.box .row span:last-child{opacity:.75}
+
+footer{padding:56px 0 40px;border-top:1px solid rgba(241,235,220,.12)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer small{opacity:.55}
+.socials{display:flex;gap:18px;font-size:15px;opacity:.8}
+
+@media(max-width:820px){
+  nav ul{display:none}
+  .items,.story .grid,.loyal .grid,.visit .grid{grid-template-columns:1fr}
+  .story .grid,.loyal .grid{gap:40px}
+  .items{gap:0}
+  section{padding:72px 0}
+  .hero{padding:64px 0 140px}
+  .badge{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .thread path{animation:none;stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Loom Loop Cafe">
+      <svg viewBox="0 0 40 52" fill="none" stroke="#f1ebdc" stroke-width="4.5" stroke-linecap="round"><circle cx="20" cy="16" r="12"/><path d="M20 28v20h18"/></svg>
+      LOOM LOOP
+    </a>
+    <ul>
+      <li><a href="#menu">القائمة</a></li>
+      <li><a href="#story">حكايتنا</a></li>
+      <li><a href="#loyalty">بطاقة الولاء</a></li>
+      <li><a href="#visit">زورونا</a></li>
+    </ul>
+    <a href="#visit" class="btn">اطلب الآن</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="thread" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 320 C 140 320 200 120 340 150 C 470 180 440 330 330 300 C 220 270 300 80 470 70 C 660 60 700 300 880 270 C 1020 245 1010 120 930 140 C 850 160 900 300 1040 290 C 1120 285 1170 230 1230 210"/>
+    <path class="b" d="M-20 350 C 160 350 240 180 380 210 C 500 235 470 340 380 320 C 290 300 360 130 520 120 C 700 110 750 330 920 300 C 1060 275 1100 190 1230 170"/>
+  </svg>
+  <div class="wrap">
+    <h1>قهوة تُنسج على مهل</h1>
+    <p class="lead">في لوم لوب نحمّص بعناية، ونحضّر كل كوب بيد، ونحرص أن تعود إلينا في كل مرة كأنها الأولى.</p>
+    <div class="cta">
+      <a href="#menu" class="btn">استكشف القائمة</a>
+      <a href="#loyalty" class="btn ghost">اكسب كوبك المجاني</a>
+    </div>
+  </div>
+  <div class="badge"><i></i> مفتوح اليوم حتى 12 منتصف الليل</div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head">
+      <h2>قائمتنا</h2>
+      <p>مشروبات محضّرة من حبوب مختصة محمّصة طازجة، وحلويات تُخبز كل صباح.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="hot">ساخن</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="cold">بارد</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="sweet">حلويات</button>
+    </div>
+    <div class="items" id="items" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap grid">
+    <div>
+      <h2>كل كوب حلقة في حكاية</h2>
+      <p>بدأ لوم لوب من فكرة بسيطة: القهوة الجيدة تُنسج من تفاصيل صغيرة، من حبة مختارة بعناية، وتحميص متأنٍّ، وباريستا يعرف اسمك وطلبك.</p>
+      <p>اسمنا مأخوذ من النسيج والحلقة: خيط واحد متصل، وزبائن يعودون إلينا كل يوم.</p>
+    </div>
+    <div class="facts">
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M9 3v3M12 3v3"/></svg>
+        <p><b>حبوب مختصة</b><span>نختارها من مزارع موثوقة ونحمّصها طازجة</span></p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <p><b>بلا استعجال</b><span>كل مشروب يُحضّر عند الطلب وبالوقت الذي يحتاجه</span></p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.500-7 10-7 10z"/></svg>
+        <p><b>مكان تحبه</b><span>جلسات هادئة للعمل أو للقاء الأصدقاء</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="loyal" id="loyalty">
+  <div class="wrap grid">
+    <div>
+      <h2>أكمل الحلقة واربح كوبًا</h2>
+      <p class="s">مع كل مشروب تزيد حلقة على بطاقتك. بعد خمس حلقات، السادس علينا. جرّب البطاقة بنفسك.</p>
+    </div>
+    <div class="card">
+      <h3>بطاقة لوم لوب <button class="reset" id="reset">إعادة</button></h3>
+      <div class="loops" id="loops"></div>
+      <div class="msg" id="msg" aria-live="polite">اضغط على حلقة لإضافة مشروب.</div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="head"><h2>زورونا</h2><p>نحتفظ لك بطاولة قرب النافذة. تفضّل في أي وقت.</p></div>
+    <div class="grid">
+      <div class="box"><h3>الموقع</h3><p>الرياض، حي [اسم الحي]<br>[العنوان التفصيلي]</p></div>
+      <div class="box"><h3>ساعات العمل</h3>
+        <div class="row"><span>الأحد – الخميس</span><span>7 ص – 12 م</span></div>
+        <div class="row"><span>الجمعة – السبت</span><span>9 ص – 1 ص</span></div>
+      </div>
+      <div class="box"><h3>تواصل معنا</h3><p>للطلبات والحجوزات:<br><span dir="ltr">+966 5X XXX XXXX</span><br><span dir="ltr">@loomloopcafe</span></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 40 52" fill="none" stroke="#f1ebdc" stroke-width="4.5" stroke-linecap="round" style="width:22px"><circle cx="20" cy="16" r="12"/><path d="M20 28v20h18"/></svg>
+      LOOM LOOP CAFE
+    </a>
+    <div class="socials"><a href="#">إنستغرام</a><a href="#">تيك توك</a><a href="#">إكس</a></div>
+    <small>© 2026 لوم لوب كافيه. جميع الحقوق محفوظة.</small>
+  </div>
+</footer>
+
+<script>
+const menu={
+ hot:[["إسبريسو","شوتة مركزة من حبوب الموسم","12"],["فلات وايت","إسبريسو مزدوج مع حليب مخملي","19"],["كابتشينو","رغوة كثيفة وتوازن مثالي","18"],["قهوة مقطّرة V60","كوب نظيف يُبرز نكهة الحبة","22"],["قهوة سعودية","هيل وزعفران على الطريقة التقليدية","15"],["شوكولاتة ساخنة","كاكاو داكن وحليب مبخّر","20"]],
+ cold:[["آيس لاتيه","إسبريسو وحليب بارد وثلج","20"],["كولد برو","منقوعة 18 ساعة، ناعمة وقوية","21"],["آيس سبانش لاتيه","حليب مكثف محلى مع إسبريسو","23"],["إسبريسو تونك","إسبريسو مع ماء غازي وحمضيات","22"],["موكا مثلجة","شوكولاتة وقهوة وكريمة خفيفة","24"],["شاي مثلج بالخوخ","منعش وخفيف","18"]],
+ sweet:[["كرواسون بالزبدة","يُخبز كل صباح","14"],["كوكيز الشوكولاتة","قطع شوكولاتة داكنة وملح بحري","12"],["تشيز كيك","قاعدة بسكويت وكريمة ناعمة","26"],["كيكة التمر","مع صلصة كراميل دافئة","24"],["براوني","غني ورطب","16"],["مافن التوت","توت طازج وقشطة","15"]]
+};
+const items=document.getElementById('items');
+function render(k){
+  items.innerHTML=menu[k].map(([n,d,p])=>`<div class="item"><div class="t"><h3>${n}</h3><small>${d}</small></div><span class="dots"></span><span class="p">${p} ر.س</span></div>`).join('');
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+  render(b.dataset.t);
+}));
+render('hot');
+
+const loops=document.getElementById('loops'),msg=document.getElementById('msg');
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>';
+for(let i=0;i<6;i++){
+  const b=document.createElement('button');
+  b.className='loop'+(i===5?' gift':'');
+  b.setAttribute('aria-label',i===5?'الكوب المجاني':'حلقة '+(i+1));
+  b.innerHTML=i===5?'مجاني':tick;
+  if(i===5)b.dataset.gift=1;
+  loops.appendChild(b);
+}
+function update(){
+  const els=[...loops.children];
+  const n=els.slice(0,5).filter(e=>e.classList.contains('on')).length;
+  els[5].classList.toggle('on',n===5);
+  msg.textContent=n===5?'أحسنت! كوبك السادس مجاني.':n===0?'اضغط على حلقة لإضافة مشروب.':`باقي ${5-n} ${5-n===1?'حلقة':'حلقات'} على كوبك المجاني.`;
+}
+loops.addEventListener('click',e=>{
+  const b=e.target.closest('.loop');
+  if(!b||b.dataset.gift)return;
+  b.classList.toggle('on');update();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  [...loops.children].forEach(e=>e.classList.remove('on'));update();
+});
+</script>
+</body>
+</html>
