@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#354333" />
+  <title>Loom Loop Cafe | قهوتك على مهل</title>
+  <meta name="description" content="اكتشف قهوتك المفضلة في Loom Loop Cafe. قهوة مختصة، مخبوزات طازجة، وأجواء تستحق التمهّل." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #354333;
+      --forest-dark: #263327;
+      --cream: #f6f3eb;
+      --paper: #fffdf8;
+      --sage: #dce2d3;
+      --olive: #a8b18f;
+      --ink: #252a23;
+      --muted: #777b70;
+      --accent: #c77b4d;
+      --radius: 24px;
+      --shadow: 0 20px 60px rgba(35, 44, 34, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Readex Pro", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      background: var(--forest-dark);
+      color: #f8f6ed;
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 243, 235, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(53, 67, 51, .09);
+    }
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
+    .brand-name { direction: ltr; text-align: left; line-height: 1.1; }
+    .brand-name strong { display: block; font-family: "DM Sans", sans-serif; font-size: 15px; letter-spacing: .4px; }
+    .brand-name span { font-size: 11px; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; color: #52584d; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--forest);
+      color: white;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 21px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: var(--forest-dark); transform: translateY(-2px); }
+
+    .hero { padding: 54px 0 76px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+      min-height: 510px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--sage);
+      border-radius: 99px;
+      padding: 7px 13px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px; height: 7px; background: var(--accent); border-radius: 50%;
+    }
+    h1 {
+      max-width: 560px;
+      margin: 22px 0 15px;
+      color: var(--forest-dark);
+      font-size: clamp(42px, 5.7vw, 70px);
+      letter-spacing: -2px;
+      line-height: 1.18;
+    }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy { color: var(--muted); font-size: 17px; max-width: 470px; margin: 0 0 27px; }
+    .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .text-link { font-size: 14px; font-weight: 600; color: var(--forest); }
+    .text-link span { margin-right: 6px; }
+    .hero-note { margin-top: 31px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; }
+    .note-icon { width: 34px; height: 34px; display: grid; place-items: center; background: white; border-radius: 50%; color: var(--accent); }
+
+    .hero-visual { position: relative; min-height: 440px; }
+    .hero-photo {
+      position: absolute;
+      inset: 0 35px 15px 0;
+      overflow: hidden;
+      border-radius: 48% 48% 24px 24px;
+      background:
+        linear-gradient(180deg, rgba(25,31,23,.03), rgba(25,31,23,.2)),
+        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85") center/cover;
+      box-shadow: var(--shadow);
+    }
+    .photo-card {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 16px 19px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .cup-icon { width: 43px; height: 43px; border-radius: 14px; display: grid; place-items: center; background: #f3e7d9; font-size: 21px; }
+    .photo-card strong { display: block; font-size: 13px; }
+    .photo-card small { color: var(--muted); font-size: 11px; }
+    .round-stamp {
+      position: absolute;
+      right: 0; top: 30px;
+      width: 106px; height: 106px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      outline: 7px solid var(--cream);
+      transform: rotate(-10deg);
+    }
+    .round-stamp b { font: 700 24px "DM Sans", sans-serif; }
+    .round-stamp small { font-size: 10px; }
+
+    .features { background: var(--paper); padding: 25px 0; }
+    .features-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .feature { display: flex; justify-content: center; align-items: center; gap: 13px; padding: 10px; }
+    .feature + .feature { border-right: 1px solid #e9e6dd; }
+    .feature-icon { font-size: 22px; }
+    .feature strong { display: block; font-size: 13px; }
+    .feature span { color: var(--muted); font-size: 11px; }
+
+    section { padding: 88px 0; }
+    .section-head { text-align: center; max-width: 590px; margin: 0 auto 40px; }
+    .section-head h2 { color: var(--forest-dark); font-size: clamp(30px, 4vw, 43px); margin: 12px 0 8px; line-height: 1.3; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .menu-card { background: var(--paper); border-radius: var(--radius); padding: 13px; box-shadow: 0 8px 30px rgba(35,44,34,.05); transition: .25s; }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .menu-image {
+      height: 205px; border-radius: 17px; background-size: cover; background-position: center;
+      position: relative; overflow: hidden;
+    }
+    .menu-image::after { content: "الأكثر طلبًا"; position: absolute; top: 12px; right: 12px; background: var(--paper); border-radius: 99px; padding: 5px 10px; font-size: 10px; color: var(--forest); }
+    .menu-card:nth-child(1) .menu-image { background-image: url("https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"); }
+    .menu-card:nth-child(2) .menu-image { background-image: url("https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=80"); }
+    .menu-card:nth-child(3) .menu-image { background-image: url("https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"); }
+    .menu-info { display: flex; align-items: center; justify-content: space-between; padding: 14px 5px 7px; }
+    .menu-info h3 { margin: 0; font-size: 16px; }
+    .menu-info p { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+    .price { color: var(--accent); font: 700 16px "DM Sans", sans-serif; direction: ltr; }
+
+    .story { background: var(--sage); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .story-image {
+      min-height: 370px; border-radius: 26px;
+      background: url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85") center/cover;
+    }
+    .story-copy h2 { color: var(--forest-dark); font-size: clamp(30px, 4vw, 45px); line-height: 1.35; margin: 15px 0; }
+    .story-copy p { color: #62695d; font-size: 14px; }
+    .story-points { display: flex; gap: 25px; margin-top: 26px; }
+    .story-points strong { display: block; color: var(--forest); font: 700 23px "DM Sans", sans-serif; }
+    .story-points span { color: #72786b; font-size: 11px; }
+
+    .visit-card {
+      background: var(--forest);
+      color: white;
+      border-radius: 30px;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      overflow: hidden;
+      position: relative;
+    }
+    .visit-card::before { content: "LOOM"; position: absolute; left: 26%; bottom: -95px; font: 700 190px "DM Sans", sans-serif; color: rgba(255,255,255,.045); }
+    .visit-card h2 { margin: 0 0 8px; font-size: 32px; }
+    .visit-card p { margin: 0; color: #d2d8cc; font-size: 13px; }
+    .visit-card .button { background: var(--cream); color: var(--forest); white-space: nowrap; z-index: 1; }
+    .visit-card .button:hover { background: white; }
+
+    footer { background: var(--forest-dark); color: #f5f2e9; padding: 38px 0 20px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { direction: ltr; font: 700 15px "DM Sans", sans-serif; letter-spacing: .5px; }
+    .footer-brand span { display: block; direction: rtl; font: 12px "Readex Pro", sans-serif; color: #c1c8b9; letter-spacing: 0; }
+    .socials { display: flex; gap: 17px; font-size: 13px; color: #d3d8cc; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.12); margin-top: 25px; padding-top: 16px; color: #aeb7a8; font-size: 11px; text-align: center; }
+
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 35px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero-content { text-align: center; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions, .hero-note { justify-content: center; }
+      .hero-visual { min-height: 390px; }
+      .hero-photo { inset-inline-start: 20px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .story-grid { grid-template-columns: 1fr; gap: 32px; }
+      .story-image { min-height: 300px; }
+    }
+    @media (max-width: 540px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .nav { height: 68px; }
+      .nav-cta { padding: 10px 14px; font-size: 12px; }
+      .hero { padding-bottom: 50px; }
+      .hero-grid { min-height: auto; }
+      h1 { letter-spacing: -1px; }
+      .hero-copy { font-size: 15px; }
+      .hero-visual { min-height: 320px; }
+      .round-stamp { width: 82px; height: 82px; right: 0; top: 22px; }
+      .round-stamp b { font-size: 19px; }
+      .features-row { grid-template-columns: 1fr; }
+      .feature { justify-content: flex-start; padding: 12px 18px; }
+      .feature + .feature { border-right: 0; border-top: 1px solid #e9e6dd; }
+      section { padding: 65px 0; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-image { height: 220px; }
+      .story-points { gap: 16px; }
+      .visit-card { padding: 30px 24px; flex-direction: column; align-items: flex-start; }
+      .visit-card h2 { font-size: 27px; }
+      .footer-row { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">قهوتك المفضلة… صارت أقرب ☕</div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Loom Loop Cafe - الرئيسية">
+        <img src="logo.png" alt="شعار Loom Loop Cafe" onerror="this.style.display='none'">
+        <div class="brand-name">
+          <strong>LOOM LOOP CAFE</strong>
+          <span>قهوة على مهل</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#menu">قائمتنا</a>
+        <a href="#story">حكايتنا</a>
+        <a href="#visit">زورونا</a>
+      </nav>
+
+      <a class="nav-cta" href="#menu">اكتشف القائمة <span>←</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">مساحة صغيرة، لحظات كبيرة</span>
+          <h1>خلّ يومك<br>يبدأ <em>على مهل.</em></h1>
+          <p class="hero-copy">
+            قهوة محضّرة بعناية، نكهات تحب ترجع لها، ومكان يخليك تأخذ نفسًا عميقًا بين تفاصيل يومك.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">تصفّح قائمتنا <span>←</span></a>
+            <a class="text-link" href="#story">اكتشف حكايتنا <span>↗</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="note-icon">✦</span>
+            <span>حبّ القهوة يبدأ من أول رشفة</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="صورة قهوة وأجواء المقهى">
+          <div class="hero-photo"></div>
+          <div class="round-stamp"><b>LOOM</b><small>BREWED WITH CARE</small></div>
+          <div class="photo-card">
+            <div class="cup-icon">☕</div>
+            <div><strong>لحظتك تستاهل</strong><small>قهوة طازجة، كل يوم</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="features">
+      <div class="container features-row">
+        <div class="feature"><span class="feature-icon">☕</span><div><strong>حبوب مختارة</strong><span>من مصادر نعتز بها</span></div></div>
+        <div class="feature"><span class="feature-icon">✳</span><div><strong>تحضير على مهل</strong><span>كل كوب له عنايته</span></div></div>
+        <div class="feature"><span class="feature-icon">♡</span><div><strong>مكان يرحّب بك</strong><span>تعال كما أنت</span></div></div>
+      </div>
+    </div>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">من قائمتنا</span>
+          <h2>أشياء بسيطة…<br>تخلّي يومك ألطف</h2>
+          <p>اختيارات محبوبة أعددناها لترافق أحاديثك، استراحاتك، وبداياتك الجديدة.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-image" role="img" aria-label="قهوة لاتيه"></div>
+            <div class="menu-info">
+              <div><h3>لاتيه لووم</h3><p>إسبريسو وحليب مخملي</p></div>
+              <span class="price">18 SAR</span>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-image" role="img" aria-label="قهوة باردة"></div>
+            <div class="menu-info">
+              <div><h3>كولد برو</h3><p>نقع بارد، مذاق ناعم</p></div>
+              <span class="price">20 SAR</span>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-image" role="img" aria-label="مخبوزات طازجة"></div>
+            <div class="menu-info">
+              <div><h3>كرواسون الزبدة</h3><p>مخبوز طازج كل صباح</p></div>
+              <span class="price">14 SAR</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="container story-grid">
+        <div class="story-image" role="img" aria-label="داخل مقهى دافئ"></div>
+        <div class="story-copy">
+          <span class="eyebrow">حكاية لووم لوب</span>
+          <h2>مكان يجمع الناس<br>حول فنجان</h2>
+          <p>
+            نؤمن أن القهوة أكثر من مجرد مشروب؛ إنها فسحة صغيرة وسط الزحام. لذلك نصنع كل كوب باهتمام، ونهيّئ مكانًا تشعر فيه أن وقتك لك.
+          </p>
+          <div class="story-points">
+            <div><strong>100%</strong><span>اهتمام بالتفاصيل</span></div>
+            <div><strong>يوميًا</strong><span>نكهات طازجة</span></div>
+            <div><strong>بكل حب</strong><span>من أول كوب</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container">
+        <div class="visit-card">
+          <div>
+            <h2>فنجانك ينتظرك</h2>
+            <p>مرّ علينا، اختر مكانك المفضل، وخذ وقتك.</p>
+          </div>
+          <a class="button" href="https://maps.google.com/?q=Loom+Loop+Cafe" target="_blank" rel="noreferrer">اعثر علينا على الخريطة <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-brand">LOOM LOOP CAFE<span>قهوة على مهل، ولحظات تبقى.</span></div>
+        <div class="socials">
+          <a href="#">إنستغرام</a>
+          <a href="#">تيك توك</a>
+          <a href="#">تواصل معنا</a>
+        </div>
+      </div>
+      <div class="copyright">© 2025 Loom Loop Cafe — صُنع بحب للقهوة</div>
+    </div>
+  </footer>
+</body>
+</html>

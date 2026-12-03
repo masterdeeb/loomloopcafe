@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --olive: #2b352b;
+    --olive-deep: #232c24;
+    --forest: #354333;
+    --forest-dark: #1f271f;
+    --cream: #f6f3eb;
+    --paper: #fffdf8;
+    --sage: #dce2d3;
+    --ink: #222821;
+    --muted: #646a5f;
+    --accent: #c77b4d;
+    --gold: #d8b06a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", "Readex Pro", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+}
+
+.font-latin {
+  font-family: "DM Sans", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes loomThreadDraw {
+  from {
+    stroke-dashoffset: 2400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.loom-thread-path {
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  animation: loomThreadDraw 4.2s cubic-bezier(0.6, 0.1, 0.2, 1) 0.2s forwards;
+}
+
+.loom-thread-path-secondary {
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  animation: loomThreadDraw 4.5s cubic-bezier(0.6, 0.1, 0.2, 1) 0.7s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .loom-thread-path,
+  .loom-thread-path-secondary {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
